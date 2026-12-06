@@ -1,5 +1,5 @@
 homepage: "https://github.com/mbaersch/openpanel-tag"
 documentation: "https://github.com/mbaersch/openpanel-tag#readme"
 versions:
-  - sha: PLACEHOLDER
+  - sha: 5c015dc31dfb9db57b589b9898650bbaff343f7c
     changeNotes: Initial release.
