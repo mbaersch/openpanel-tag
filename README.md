@@ -12,6 +12,8 @@ analytics platform. It replaces Custom HTML snippets:
 Works with OpenPanel Cloud and self-hosted instances. This template is not affiliated with or supported by
 OpenPanel.
 
+![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/openpanel-tag) ![License](https://img.shields.io/github/license/mbaersch/openpanel-tag)
+
 ## Setup
 
 1. Import `template.tpl` in GTM under *Templates → Tag Templates → New → ⋮ → Import*.
