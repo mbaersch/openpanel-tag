@@ -58,8 +58,9 @@ template therefore loads OpenPanel **only with consent**:
 
 OpenPanel has no API to stop tracking. If consent is revoked on a page where OpenPanel is loaded or loading,
 the template drops every further payload (events, profile updates, replay data) via OpenPanel's `filter`
-option and also sets internal flag `openpanel.options.disabled` as a fallback. If consent is granted again
-on same page, payloads queued in the meantime are discarded (`openpanel.queue`) and tracking resumes with
+option and also sets internal flag `openpanel.options.disabled` as a fallback. Actions of this template
+that fire while consent is revoked are dropped, not buffered. If consent is granted again on same page,
+payloads queued in the meantime are discarded (`openpanel.queue`) and tracking resumes with
 `ready()`. Both fields are internal to OpenPanel's SDK and not documented; a SDK change could break this
 part. Can be switched off.
 

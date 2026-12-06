@@ -1191,6 +1191,11 @@ function callOp(method, args) {
     log('op(\'' + method + '\') called', a);
     return;
   }
+  // Buffering after revocation would send these calls once consent is granted again.
+  if (templateStorage.getItem(KEY_STOPPED)) {
+    log('op(\'' + method + '\') dropped: consent revoked', a);
+    return;
+  }
   const pending = templateStorage.getItem(KEY_PENDING) || [];
   pending.push({ method: method, args: a });
   templateStorage.setItem(KEY_PENDING, pending);
@@ -2696,7 +2701,10 @@ scenarios:
 
     listener('analytics_storage', true);
     assertThat(win.openpanel.queue).isEqualTo([]);
-    assertThat(opCalls).isEqualTo([['ready'], ['track', 'later', {}]]);
+    assertThat(opCalls).isEqualTo([['ready']]);
+
+    runCode({trackEnabled: true, trackName: 'after', trackProperties: []});
+    assertThat(opCalls).isEqualTo([['ready'], ['track', 'after', {}]]);
     assertThat(initConfig.filter({type: 'track', payload: {name: 'x'}})).isEqualTo(true);
 - name: Consent revoked while loading drops events
   code: |-
