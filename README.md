@@ -88,14 +88,26 @@ Actions run in this order, independent of their order in the tag:
 | 5 | Screen view | `op('screenView', path, properties)` – OpenPanel ignores a path equal to last tracked one |
 | 6 | Track event | `op('track', name, properties)` |
 | 7 | Increment / decrement | `op('increment' / 'decrement', {profileId, property, value})` |
-| 8 | Revenue | `op('revenue', amount, properties)`, `pendingRevenue`, `flushRevenue`, `clearRevenue` |
+| 8 | Revenue | `op('revenue', cents, properties)`, `pendingRevenue`, `flushRevenue`, `clearRevenue` – see [Revenue](#revenue) |
 | 9 | Clear profile | `op('clear')` – e.g. on logout |
 
-Property values from variables keep their type (number, boolean, object). Pending revenue is stored by
-OpenPanel in `sessionStorage` until it is sent or discarded.
+Property values from variables keep their type (number, boolean, object).
+
+### Revenue
+
+OpenPanel only accepts revenue as an integer number of cents. Enter *Amount* in currency units: the template
+accepts `42.42`, `42,42`, `1.234,56`, `1,234.56` or a number from a variable, multiplies by 100 and rounds
+(`42,42` is sent as `4242`). With both separators, the last one is the decimal separator; a separator that
+occurs more than once is a thousands separator (`1.234.567`). A single separator is always read as decimal:
+`1.234` means 1.234, not 1234. Check *Amount is already in cents* if the value already is in cents.
+
+Revenue from the browser is rejected by OpenPanel (`401 Revenue tracking is not allowed without a client
+secret`) unless frontend revenue tracking is enabled in the OpenPanel project settings. Pending revenue is
+stored by OpenPanel in `sessionStorage` until it is sent or discarded.
 
 OpenPanel methods only work after `op1.js` has loaded. The template buffers all actions and passes them on
-once it has loaded – no tag sequencing needed. If OpenPanel was loaded in another way, the template detects
+once it has loaded – no tag sequencing needed. After loading it calls `op.<method>(...)`: `window.op` is a
+Proxy without `apply()`, which GTM's `callInWindow` cannot call directly. If OpenPanel was loaded in another way, the template detects
 it and calls `op()` directly; consent handling and dataLayer events then do not apply.
 
 Not covered: `ai()` (server-side AI observability), `clientSecret` (never use in a browser) and the
@@ -113,7 +125,7 @@ Assistant. Option *Debug* enables OpenPanel's own console output.
 | Permission | Scope |
 |---|---|
 | Injects scripts | `https://openpanel.dev/op1.js` |
-| Accesses global variables | `dataLayer` (read/write/execute), `op` (read/write/execute), `openpanel.ready` (read), `openpanel.options.disabled` and `openpanel.queue` (write) |
+| Accesses global variables | `dataLayer` (read/write/execute), `op` (read/write), `op.<method>` for every supported method (execute), `openpanel.ready` (read), `openpanel.options.disabled` and `openpanel.queue` (write) |
 | Accesses consent state | read only, standard consent types |
 | Accesses template storage | loading state, consent state and buffered calls per page |
 | Logs to console | debug mode only |

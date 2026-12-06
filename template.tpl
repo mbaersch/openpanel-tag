@@ -20,7 +20,8 @@ ___INFO___
   ],
   "brand": {
     "id": "mbaersch",
-    "displayName": "mbaersch"
+    "displayName": "mbaersch",
+    "thumbnail": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABABAMAAABYR2ztAAAAMFBMVEV0nPKUs/XT4Puxx/dFe+4tauwAAAAkZOwRcvckZOsAAP8lZOv9/v4YW+lShO/l7PyE38DwAAAAEHRSTlP//////+gAqgRXAf7/////V9N0PQAAAeZJREFUeNrtlb9rU1EUxz/vvAiS/tK0ta3a8PIQQXGI9cdYgkK3QujgICJBV/E/UIqgoIOKQ10zdXZoBynBgFN/UDqUCg7JpaCgYq1WE3mNtw7vvYamN3fUpXe6550P555zvufd60y/TeVotxrVVfeS296P9PyWqsUPiQ25iHVddbuzVmDbmbNHQDgA/jEgPr4Xbz0A3w8Fjz46l3uc9TUFkLkQrCiCU8Ml1QR6b7wGcmUFMjpXe3ATvUhhsnnEnSLATArofUVyGXkMjzwgnIf68ZD7eUIxEIB0vR8AvsUR5EmUamcKvgI/OAPwIgb6nsdFjZrL/AJwGmDKMwFSAG7NfwC6lTHCEXCf0ZmHPyMmQBfhexo9BWRNwFDUsEw7LZLRXgNxku8A7lrUPJyHX54F0C/hurLNQ7J/omwdGN14o+J5qBmJSrMKJ6pEAGMnP2ZhC+QTsGnUIgcdI/7gJLDvQkoArAAzR/sWoPZUmbSYBjoqC1EzDWqe2zXvmeWu5iOrdt8cQc9G1m0PtvYC4VTLRAmgHmg4tg07my2/nl4aA+pnNfC5AFdaygQ1f+j8zniYwcNrJ5dVyxGA3+x+Wir7Iux6Aa0OrsH/Arja/iwGkrMHSMiSHShJpmzzN1KS3ihaMqiu/wVZcoAziPByFwAAAABJRU5ErkJggg\u003d\u003d"
   },
   "description": "Unofficial OpenPanel tag: loads OpenPanel with optional consent check, mirrors events to dataLayer. Uses OpenPanel JS API (track, screen view, identify, groups, revenue).",
   "containerContexts": [
@@ -38,7 +39,7 @@ ___TEMPLATE_PARAMETERS___
     "checkboxText": "Initialize OpenPanel (load script)",
     "simpleValueType": true,
     "defaultValue": false,
-    "help": "Fire once per page, e.g. on 'Initialization - All Pages'. Firing it again is safe: script is only loaded once."
+    "help": "Fire once per page, e.g. on \u0027Initialization - All Pages\u0027. Firing it again is safe: script is only loaded once."
   },
   {
     "type": "GROUP",
@@ -52,7 +53,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Client ID",
         "simpleValueType": true,
         "valueHint": "e.g. 2d5b4c1a-...",
-        "help": "Dashboard: project settings > clients.",
+        "help": "Dashboard: project settings \u003e clients.",
         "valueValidators": [
           {
             "type": "NON_EMPTY"
@@ -74,7 +75,7 @@ ___TEMPLATE_PARAMETERS___
         "displayName": "Script URL",
         "simpleValueType": true,
         "valueHint": "https://openpanel.dev/op1.js",
-        "help": "Leave empty to load op1.js from openpanel.dev, also for self-hosted instances. A different URL requires adding it to permission 'Injects scripts' of this template, otherwise tag fails."
+        "help": "Leave empty to load op1.js from openpanel.dev, also for self-hosted instances. A different URL requires adding it to permission \u0027Injects scripts\u0027 of this template, otherwise tag fails."
       },
       {
         "type": "GROUP",
@@ -89,7 +90,7 @@ ___TEMPLATE_PARAMETERS___
             "radioItems": [
               {
                 "value": "none",
-                "displayValue": "None (consent is handled by triggers or GTM's built-in consent checks)"
+                "displayValue": "None (consent is handled by triggers or GTM\u0027s built-in consent checks)"
               },
               {
                 "value": "gcm",
@@ -156,7 +157,7 @@ ___TEMPLATE_PARAMETERS___
             "displayName": "Consent granted",
             "simpleValueType": true,
             "valueHint": "{{OpenPanel Consent}}",
-            "help": "Treated as granted for true, 1, \"true\", \"granted\" or \"yes\". To react to a later consent decision, fire this tag again (e.g. on a CMP's consent event).",
+            "help": "Treated as granted for true, 1, \"true\", \"granted\" or \"yes\". To react to a later consent decision, fire this tag again (e.g. on a CMP\u0027s consent event).",
             "valueValidators": [
               {
                 "type": "NON_EMPTY"
@@ -375,7 +376,7 @@ ___TEMPLATE_PARAMETERS___
             "displayName": "Event name",
             "simpleValueType": true,
             "valueHint": "openpanel_track",
-            "help": "Do not fire this tag's Track action on this event: that creates a loop.",
+            "help": "Do not fire this tag\u0027s Track action on this event: that creates a loop.",
             "enablingConditions": [
               {
                 "paramName": "eventsEnabled",
@@ -408,7 +409,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Identify",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('identify'). Name and email are sent to OpenPanel, not to dataLayer."
+        "help": "op(\u0027identify\u0027). Name and email are sent to OpenPanel, not to dataLayer."
       },
       {
         "type": "TEXT",
@@ -519,7 +520,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Set global properties",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('setGlobalProperties'): added to all following events on this page."
+        "help": "op(\u0027setGlobalProperties\u0027): added to all following events on this page."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -559,7 +560,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Create / update group",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('upsertGroup')"
+        "help": "op(\u0027upsertGroup\u0027)"
       },
       {
         "type": "TEXT",
@@ -656,7 +657,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Assign groups",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('setGroups'): following events of this page belong to these groups."
+        "help": "op(\u0027setGroups\u0027): following events of this page belong to these groups."
       },
       {
         "type": "SIMPLE_TABLE",
@@ -690,7 +691,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Screen view",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('screenView'): virtual pageview. A path equal to last tracked path is ignored by OpenPanel."
+        "help": "op(\u0027screenView\u0027): virtual pageview. A path equal to last tracked path is ignored by OpenPanel."
       },
       {
         "type": "TEXT",
@@ -745,7 +746,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Track event",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('track')"
+        "help": "op(\u0027track\u0027)"
       },
       {
         "type": "TEXT",
@@ -804,7 +805,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Increment / decrement profile property",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('increment') / op('decrement')"
+        "help": "op(\u0027increment\u0027) / op(\u0027decrement\u0027)"
       },
       {
         "type": "RADIO",
@@ -900,56 +901,80 @@ ___TEMPLATE_PARAMETERS___
         "defaultValue": false
       },
       {
-        "type": "SELECT",
-        "name": "revenueAction",
-        "displayName": "Action",
-        "macrosInSelect": false,
-        "selectItems": [
+        "type": "GROUP",
+        "name": "grpRevenue",
+        "displayName": "Revenue",
+        "groupStyle": "NO_ZIPPY",
+        "subParams": [
           {
-            "value": "revenue",
-            "displayValue": "Send revenue (op('revenue'))"
-          },
-          {
-            "value": "pendingRevenue",
-            "displayValue": "Store pending revenue in sessionStorage (op('pendingRevenue'))"
-          },
-          {
-            "value": "flushRevenue",
-            "displayValue": "Send pending revenue (op('flushRevenue'))"
-          },
-          {
-            "value": "clearRevenue",
-            "displayValue": "Discard pending revenue (op('clearRevenue'))"
-          }
-        ],
-        "simpleValueType": true,
-        "defaultValue": "revenue",
-        "help": "Pending revenue survives page loads until it is sent or discarded.",
-        "enablingConditions": [
-          {
-            "paramName": "revenueEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "TEXT",
-        "name": "revenueAmount",
-        "displayName": "Amount",
-        "simpleValueType": true,
-        "valueHint": "{{Order Value}}",
-        "help": "Plain number, no currency.",
-        "valueValidators": [
-          {
-            "type": "NON_EMPTY"
-          },
-          {
-            "type": "REGEX",
-            "args": [
-              "^\\s*-?\\d+(\\.\\d+)?\\s*$|^\\s*\\{\\{.+\\}\\}\\s*$"
+            "type": "SELECT",
+            "name": "revenueAction",
+            "displayName": "Action",
+            "macrosInSelect": false,
+            "selectItems": [
+              {
+                "value": "revenue",
+                "displayValue": "Send revenue (op(\u0027revenue\u0027))"
+              },
+              {
+                "value": "pendingRevenue",
+                "displayValue": "Store pending revenue in sessionStorage (op(\u0027pendingRevenue\u0027))"
+              },
+              {
+                "value": "flushRevenue",
+                "displayValue": "Send pending revenue (op(\u0027flushRevenue\u0027))"
+              },
+              {
+                "value": "clearRevenue",
+                "displayValue": "Discard pending revenue (op(\u0027clearRevenue\u0027))"
+              }
             ],
-            "errorMessage": "Please enter a number."
+            "simpleValueType": true,
+            "defaultValue": "revenue",
+            "help": "Pending revenue survives page loads until it is sent or discarded.",
+            "enablingConditions": []
+          },
+          {
+            "type": "TEXT",
+            "name": "revenueAmount",
+            "displayName": "Amount",
+            "simpleValueType": true,
+            "valueHint": "{{Order Value}}",
+            "help": "Amount in currency units without currency, e.g. 42.42, 42,42 or 1.234,56. OpenPanel expects integer cents: template converts and rounds (42,42 is sent as 4242).",
+            "valueValidators": [],
+            "enablingConditions": [
+              {
+                "paramName": "revenueAction",
+                "paramValue": "revenue",
+                "type": "EQUALS"
+              },
+              {
+                "paramName": "revenueAction",
+                "paramValue": "pendingRevenue",
+                "type": "EQUALS"
+              }
+            ],
+            "defaultValue": 0
+          },
+          {
+            "type": "CHECKBOX",
+            "name": "revenueInCents",
+            "checkboxText": "Amount is already in cents",
+            "simpleValueType": true,
+            "defaultValue": false,
+            "help": "Amount is sent as is (rounded to an integer), without multiplying by 100.",
+            "enablingConditions": [
+              {
+                "paramName": "revenueAction",
+                "paramValue": "revenue",
+                "type": "EQUALS"
+              },
+              {
+                "paramName": "revenueAction",
+                "paramValue": "pendingRevenue",
+                "type": "EQUALS"
+              }
+            ]
           }
         ],
         "enablingConditions": [
@@ -957,16 +982,6 @@ ___TEMPLATE_PARAMETERS___
             "paramName": "revenueEnabled",
             "paramValue": true,
             "type": "EQUALS"
-          },
-          {
-            "paramName": "revenueAction",
-            "paramValue": "flushRevenue",
-            "type": "NOT_EQUALS"
-          },
-          {
-            "paramName": "revenueAction",
-            "paramValue": "clearRevenue",
-            "type": "NOT_EQUALS"
           }
         ]
       },
@@ -1018,7 +1033,7 @@ ___TEMPLATE_PARAMETERS___
         "checkboxText": "Clear profile (logout)",
         "simpleValueType": true,
         "defaultValue": false,
-        "help": "op('clear'): resets profile ID, groups and session."
+        "help": "op(\u0027clear\u0027): resets profile ID, groups and session."
       }
     ],
     "help": "Actions run in this order: identify, global properties, groups, screen view, track, increment / decrement, revenue, clear. They are buffered until OpenPanel has loaded."
@@ -1038,6 +1053,7 @@ const isConsentGranted = require('isConsentGranted');
 const logToConsole = require('logToConsole');
 const makeNumber = require('makeNumber');
 const makeString = require('makeString');
+const Math = require('Math');
 const Object = require('Object');
 const setInWindow = require('setInWindow');
 const templateStorage = require('templateStorage');
@@ -1094,6 +1110,39 @@ function toNumber(value) {
   return n === n ? n : undefined;
 }
 
+// Accepts 42.42, 42,42, 1.234,56 and 1,234.56: with both separators the last one is
+// decimal; a single separator occurring more than once is a thousands separator.
+function parseAmount(value) {
+  if (getType(value) === 'number') return value;
+  const chars = str(value).trim().split('').filter(function (c) {
+    return '0123456789,.-'.indexOf(c) >= 0;
+  });
+  let s = chars.join('');
+  if (s === '' || s === '-') return undefined;
+  const comma = s.lastIndexOf(',');
+  const dot = s.lastIndexOf('.');
+  let decimal = '';
+  if (comma >= 0 && dot >= 0) {
+    decimal = comma > dot ? ',' : '.';
+  } else if (comma >= 0 && s.indexOf(',') === comma) {
+    decimal = ',';
+  } else if (dot >= 0 && s.indexOf('.') === dot) {
+    decimal = '.';
+  }
+  const thousands = decimal === ',' ? '.' : (decimal === '.' ? ',' : '');
+  s = s.split(thousands === '' ? ',' : thousands).join('');
+  if (thousands === '') s = s.split('.').join('');
+  if (decimal === ',') s = s.split(',').join('.');
+  return toNumber(s);
+}
+
+// OpenPanel rejects revenue that is not an integer number of cents.
+function toCents(value, inCents) {
+  const amount = parseAmount(value);
+  if (amount === undefined) return undefined;
+  return Math.round(inCents ? amount : amount * 100);
+}
+
 // Values from variables keep their type (number, boolean, object).
 function tableToObject(rows) {
   const result = {};
@@ -1121,15 +1170,17 @@ function isReady() {
     getType(copyFromWindow('openpanel.ready')) === 'function';
 }
 
-// window.op(method, ...args) is a function once op1.js has loaded.
+// window.op is a Proxy without apply(), so callInWindow('op', method) throws.
+// op.<method> returns the SDK method bound to the OpenPanel instance.
 function invokeOp(method, args) {
   const a = args || [];
+  const path = 'op.' + method;
   if (a.length === 0) {
-    callInWindow('op', method);
+    callInWindow(path);
   } else if (a.length === 1) {
-    callInWindow('op', method, a[0]);
+    callInWindow(path, a[0]);
   } else {
-    callInWindow('op', method, a[0], a[1]);
+    callInWindow(path, a[0], a[1]);
   }
 }
 
@@ -1372,7 +1423,7 @@ function runActions() {
   if (data.revenueEnabled) {
     const action = data.revenueAction || 'revenue';
     if (action === 'revenue' || action === 'pendingRevenue') {
-      const amount = toNumber(data.revenueAmount);
+      const amount = toCents(data.revenueAmount, data.revenueInCents === true);
       if (amount !== undefined) {
         callOp(action, [amount, tableToObject(data.revenueProperties)]);
       } else {
@@ -1409,7 +1460,6 @@ if (data.initEnabled) {
 
 
 ___WEB_PERMISSIONS___
-
 [
   {
     "instance": {
@@ -1515,6 +1565,552 @@ ___WEB_PERMISSIONS___
                   {
                     "type": 8,
                     "boolean": true
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.identify"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.setGlobalProperties"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.upsertGroup"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.setGroups"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.screenView"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.track"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.increment"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.decrement"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.revenue"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.pendingRevenue"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.flushRevenue"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.clearRevenue"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.clear"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": true
+                  }
+                ]
+              },
+              {
+                "type": 3,
+                "mapKey": [
+                  {
+                    "type": 1,
+                    "string": "key"
+                  },
+                  {
+                    "type": 1,
+                    "string": "read"
+                  },
+                  {
+                    "type": 1,
+                    "string": "write"
+                  },
+                  {
+                    "type": 1,
+                    "string": "execute"
+                  }
+                ],
+                "mapValue": [
+                  {
+                    "type": 1,
+                    "string": "op.ready"
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
+                  },
+                  {
+                    "type": 8,
+                    "boolean": false
                   },
                   {
                     "type": 8,
@@ -1929,7 +2525,6 @@ ___WEB_PERMISSIONS___
   }
 ]
 
-
 ___TESTS___
 
 scenarios:
@@ -2031,17 +2626,31 @@ scenarios:
 - name: Revenue, counter and clear
   code: |-
     runCode(initData);
-    runCode({revenueEnabled: true, revenueAction: 'pendingRevenue', revenueAmount: '49.99',
+    runCode({revenueEnabled: true, revenueAction: 'pendingRevenue', revenueAmount: '49,99',
       revenueProperties: [{key: 'currency', value: 'EUR'}], counterEnabled: true, counterAction: 'decrement',
       counterProfileId: 'u-1', counterProperty: 'credits', counterValue: '2', clearEnabled: true});
     runCode({revenueEnabled: true, revenueAction: 'flushRevenue'});
 
     assertThat(opCalls).isEqualTo([
       ['decrement', {profileId: 'u-1', property: 'credits', value: 2}],
-      ['pendingRevenue', 49.99, {currency: 'EUR'}],
+      ['pendingRevenue', 4999, {currency: 'EUR'}],
       ['clear'],
       ['flushRevenue']
     ]);
+- name: Revenue amount formats are converted to cents
+  code: |-
+    runCode(initData);
+    const amounts = [42.42, '42.42', '42,42', '1.234,56', '1,234.56', '1.234.567', '19,9 EUR', '0', '-5,50'];
+    amounts.forEach(function (a) {
+      runCode({revenueEnabled: true, revenueAction: 'revenue', revenueAmount: a, revenueProperties: []});
+    });
+    runCode({revenueEnabled: true, revenueAction: 'revenue', revenueAmount: '4242', revenueInCents: true,
+      revenueProperties: []});
+    runCode({revenueEnabled: true, revenueAction: 'revenue', revenueAmount: 99.6, revenueInCents: true,
+      revenueProperties: []});
+
+    assertThat(opCalls.map(function (c) { return c[1]; })).isEqualTo(
+      [4242, 4242, 4242, 123456, 123456, 123456700, 1990, 0, -550, 4242, 100]);
 - name: GCM without consent does not load, consent granted later loads
   code: |-
     initData.consentMode = 'gcm';
@@ -2187,8 +2796,8 @@ setup: |-
     return getPath(path);
   });
 
-  mock('callInWindow', function (path, method, a, b) {
-    const call = [method];
+  mock('callInWindow', function (path, a, b) {
+    const call = [path.split('.')[1]];
     if (a !== undefined) call.push(a);
     if (b !== undefined) call.push(b);
     opCalls.push(call);
@@ -2210,3 +2819,5 @@ setup: |-
 ___NOTES___
 
 Source: https://github.com/mbaersch/openpanel-tag
+
+
