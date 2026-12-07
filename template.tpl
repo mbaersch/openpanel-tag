@@ -975,55 +975,50 @@ ___TEMPLATE_PARAMETERS___
                 "type": "EQUALS"
               }
             ]
-          }
-        ],
-        "enablingConditions": [
+          },
           {
-            "paramName": "revenueEnabled",
-            "paramValue": true,
-            "type": "EQUALS"
-          }
-        ]
-      },
-      {
-        "type": "SIMPLE_TABLE",
-        "name": "revenueProperties",
-        "displayName": "Properties",
-        "simpleTableColumns": [
-          {
-            "defaultValue": "",
-            "displayName": "Key",
-            "name": "key",
-            "type": "TEXT",
-            "valueValidators": [
+            "type": "SIMPLE_TABLE",
+            "name": "revenueProperties",
+            "displayName": "Properties",
+            "simpleTableColumns": [
               {
-                "type": "NON_EMPTY"
+                "defaultValue": "",
+                "displayName": "Key",
+                "name": "key",
+                "type": "TEXT",
+                "valueValidators": [
+                  {
+                    "type": "NON_EMPTY"
+                  }
+                ]
+              },
+              {
+                "defaultValue": "",
+                "displayName": "Value",
+                "name": "value",
+                "type": "TEXT"
+              }
+            ],
+            "newRowButtonText": "Add property",
+            "enablingConditions": [
+              {
+                "paramName": "revenueAction",
+                "paramValue": "revenue",
+                "type": "EQUALS"
+              },
+              {
+                "paramName": "revenueAction",
+                "paramValue": "pendingRevenue",
+                "type": "EQUALS"
               }
             ]
-          },
-          {
-            "defaultValue": "",
-            "displayName": "Value",
-            "name": "value",
-            "type": "TEXT"
           }
         ],
-        "newRowButtonText": "Add property",
         "enablingConditions": [
           {
             "paramName": "revenueEnabled",
             "paramValue": true,
             "type": "EQUALS"
-          },
-          {
-            "paramName": "revenueAction",
-            "paramValue": "flushRevenue",
-            "type": "NOT_EQUALS"
-          },
-          {
-            "paramName": "revenueAction",
-            "paramValue": "clearRevenue",
-            "type": "NOT_EQUALS"
           }
         ]
       },
@@ -2826,6 +2821,6 @@ setup: |-
 
 ___NOTES___
 
-Source: https://github.com/mbaersch/openpanel-tag
+Created on 07.12.2026, 23:04:30
 
 
