@@ -9,6 +9,10 @@ analytics platform. It replaces Custom HTML snippets:
 - **Actions** – identify, global properties, groups, screen views, events, profile counters and revenue via
   the [OpenPanel JavaScript SDK](https://openpanel.dev/docs/sdks/script)
 
+Companion for server-side GTM: [OpenPanel (unofficial) – Server-side](https://github.com/mbaersch/openpanel-tag-server).
+Tracks events with visitor IP address and user agent, enriches profiles or sends confirmed orders from the
+server, also without any browser tracking.
+
 Works with OpenPanel Cloud and self-hosted instances. This template is not affiliated with or supported by
 OpenPanel.
 
