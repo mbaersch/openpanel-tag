@@ -16,7 +16,7 @@ server, also without any browser tracking.
 Works with OpenPanel Cloud and self-hosted instances. This template is not affiliated with or supported by
 OpenPanel.
 
-![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-submitted-orange) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/openpanel-tag) ![License](https://img.shields.io/github/license/mbaersch/openpanel-tag)
+[![Template Status](https://img.shields.io/badge/Community%20Template%20Gallery%20Status-published-green)](https://tagmanager.google.com/gallery/#/owners/mbaersch/templates/openpanel-tag) ![Repo Size](https://img.shields.io/github/repo-size/mbaersch/openpanel-tag) ![License](https://img.shields.io/github/license/mbaersch/openpanel-tag)
 
 ## Setup
 
